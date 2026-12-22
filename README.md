@@ -4,7 +4,9 @@
 
 ## 觀看
 
-瀏覽器不允許直接從檔案開啟，需要一個本機伺服器：
+線上版（GitHub Pages）：<https://deanocean.github.io/taisho_room/>
+
+在自己的電腦上觀看：瀏覽器不允許直接從檔案開啟，需要一個本機伺服器：
 
 ```bash
 python3 -m http.server 8000
