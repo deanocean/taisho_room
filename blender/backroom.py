@@ -31,7 +31,7 @@ def leaf_door(a,b,d,pull):
 leaf_door(D0+cw-.02,DM+.004,-.018,DM-.047); leaf_door(DM+.004,D1-cw+.02,-.018,DM+.055); box('dmeet',(DM+.004,.002,DOH/2),(.026,.012,DOH-.02),WD,'room',grain=2,bev=.005,seg=3,**K)
 box('dtrack',(DM,-.01,.004),(D1-D0-2*cw,.05,.008),'brass','extra',bev=.002,**K); box('dtop',(DM,-.02,DOH+.03),(D1-D0,.05,.06),WD,'room',**K)
 # ================= glazed cabinet against the long wall =================
-CB=(np.array([[0,1,0],[1,0,0],[0,0,1.]]),np.array([X0+.056,-3.98,0.])); CW,CD,CT_=1.22,.40,2.06; X='extra'; CM='oak'   # local: s along the wall, d into the room, z
+CB=(np.array([[0,1,0],[1,0,0],[0,0,1.]]),np.array([X0+.056,-3.60,0.])); CW,CD,CT_=1.22,.40,2.06; X='extra'; CM='oak'   # local: s along the wall, d into the room, z
 K=dict(M=CB[0],o=CB[1]); bx=lambda n,s0,s1,d0,d1,z0,z1,mat=CM,**k: box(n,((s0+s1)/2,(d0+d1)/2,(z0+z1)/2),(s1-s0,d1-d0,z1-z0),mat,X,**K,**k)
 bx('cbk',.02,CW-.02,0,.014,.10,1.92); bx('cbot',.01,CW-.01,.01,CD-.012,.17,.20); bx('ctop',0,CW,0,CD,1.90,1.93)
 for s0 in(0,CW-.05):
@@ -90,7 +90,8 @@ def pframe(s,d,z,w_,h_,mat='brass',lean=.16):
     for x,y,_ in q: ball('pfb',(x,y,0),.0085,mat,X,fr,12)
 pframe(.42,.20,.60,.13,.18); pframe(.70,.24,.98,.10,.135,'mahog')
 # ================= carved study chair =================
-CF_=(rotz(np.radians(216)),np.array([-1.93,-2.97,.011])); CK=X; WM='oak'
+# the opening view (light.py CAM, 1.25 m high) is what you see from this seat
+CF_=(rotz(np.radians(144)),np.array([-3.525,-3.22,.0])); CK=X; WM='oak'
 cb=lambda n,c,s,mat=WM,fr=CF_,**k: box(n,c,s,mat,CK,M=fr[0],o=fr[1],**k)
 def ct(n,pts,r,mat=WM,fr=CF_,seg=12,k=8,**kw): p=cat(pts,k) if len(pts)>2 else np.array(pts,float); rr=r if np.ndim(r)==0 else np.interp(np.linspace(0,1,len(p)),np.linspace(0,1,len(r)),r); return tube(n,W3(*fr,p),rr,mat,CK,seg,**kw)
 def cl(n,prof,p,mat=WM,fr=CF_,seg=28,**k): return lathe(n,prof,mat,CK,seg,xf=at(fr,p),**k)
