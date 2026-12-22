@@ -430,5 +430,95 @@ def do_misc():
     def pet(n,c0,c1,c2): save(n,(ramp(v+.03*ve,[*C(c0,c1,c2)]))*(1+.03*ve)[...,None])
     pet('petal_w.jpg','ecc9a8','f6dcd6','fbeee9'); pet('petal_p.jpg','b23a5c','dd6a86','ee9fae'); pet('petal_v.jpg','e6d9ee','cdaede','b99ad2'); 
     m=ss(.03,.0,abs(x-.5)); s=ss(.06,0,np.abs(((v-abs(x-.5)*.9)*9)%1-.5)); save('leaf.jpg',ramp(.45+.12*noise(N,N,58,3,3,1.6)+.25*m+.10*s,C('10240f','1f4020','376032','5f8a4a')))
+# ---------- back of the room: pocket-door glass, study chair, ceiling lamp, engine drawing ----------
+def do_back():
+    # tall light of a pocket door: narrow olive/amber border, hammered clear glass, three jewels on the centre line
+    w,h=.50,1.12; g=Glass(w,h,140,1.,0.); c=w/2; xs=[.045,.118,c,w-.118,w-.045]; ys=[.045,.20,.36,.76,.92,h-.045]
+    for a,b in((0,.022),(.022,.045)):
+        for x0,x1,y0,y1 in((a,b,a,h-a),(w-b,w-a,a,h-a),(a,w-a,a,b),(a,w-a,h-b,h-a)): g.piece([(x0,y0),(x1,y0),(x1,y1),(x0,y1)],OLV*[.62,.78,.45] if a==0 else AMB*[.95,.92,.72],4)
+    for x in xs: g.line([(x,.045 if x!=xs[0] and x!=xs[-1] else 0),(x,h-.045 if x!=xs[0] and x!=xs[-1] else h)],5)
+    for y in ys: g.line([(0,y),(w,y)],5)
+    f=lambda cx,cy,k,p:[(cx+x*k,cy+y*k) for x,y in p]
+    for cy,m in((.86,1),(.26,-1)):
+        for sg in(1,-1):
+            a=bez((0,-.02*m),(sg*.03,.0),(sg*.055,.012*m),(sg*.075,.05*m)); b=bez((sg*.075,.05*m),(sg*.04,.052*m),(sg*.02,.04*m),(0,.075*m)); g.piece(f(c,cy,1,np.r_[a,b]),OLV*[.80,.95,.55]); g.piece(f(c,cy,1,np.r_[bez((0,-.10*m),(sg*.02,-.07*m),(sg*.045,-.05*m),(sg*.05,-.002*m)),bez((sg*.05,-.002*m),(sg*.03,-.008*m),(0,-.02*m))]),YEL*[.95,.86,.62])
+        g.piece(f(c,cy,1,[(0,.105*m),(.030,.030*m),(0,-.040*m),(-.030,.030*m)]),RED)
+    g.piece(f(c,.56,1,[(0,.135),(.062,0),(0,-.135),(-.062,0)]),AMB*[1.,.95,.78]); g.piece(f(c,.56,1,[(0,.085),(.038,0),(0,-.085),(-.038,0)]),np.array([.93,.90,.80])); 
+    for y in(.56-.135-.02,.56+.135+.02): g.piece(f(c,y,1,[(0,.02),(.013,0),(0,-.02),(-.013,0)]),RED)
+    H,W=g.H,g.W; y=np.mgrid[0:H,0:W][0]/H; hall=ramp(.62-.42*y+.06*noise(H,W,150,2,2,2.4),C('5a4836','988671','cabfaa','eee7d6'))
+    cell=noise(H,W,151,40,75,2.2); cell=cv2.GaussianBlur(cell,(0,0),1.6); e=np.roll(cell,3,0)-np.roll(cell,-3,0)+.6*(np.roll(cell,2,1)-np.roll(cell,-2,1)); e/=e.std()   # hammered surface
+    a=remap(hall,cell*22,cell*30,1)*(1+.13*e*(1-.55*g.col))[...,None]*g.tint; a*=(1-.35*cv2.GaussianBlur(g.lead,(0,0),5))[...,None]
+    save('glass_door.jpg',mix(np.clip(a,0,1),np.array([.05,.045,.04]),np.clip(g.lead,0,1)),91)
+    # worn olive-brown velvet
+    N=1024; b=noise(N,N,61,2,2,2.); m=noise(N,N,62,7,7,1.7); fi=noise(N,N,63,120,120,.3); save('velvet_olive.jpg',ramp(.46+.09*b+.07*m+.05*fi,C('1d160d','32291a','4a3d27','6a5a3c')))
+    # frosted tulip shade: v 0 (ruffle) .. 1 (fitter); lit from inside, pressed ribs along v
+    W,H=1024,512; y,x=np.mgrid[0:H,0:W]; v=1-y/H; u=x/W; t=.50+.50*np.exp(-((v-.52)/.26)**2)-.16*ss(.16,0,v); t*=1+.05*np.cos(2*np.pi*u*32)*ss(.95,.3,v)+.02*noise(H,W,64,8,3,1.6); save('tulip.jpg',np.clip(t[...,None]*np.array([1.,.965,.89]),0,1),92)
+    do_plan()
+def do_plan():
+    """general arrangement of a passenger tender engine (2-6-0), drawn from scratch in millimetres: side elevation, plan, end view"""
+    W,H=2560,1920; ink=np.zeros((H,W),np.float32); wash=np.zeros((H,W),np.float32); k=.1175; PI=np.pi
+    class V:
+        def __init__(s,ox,oy): s.o=(ox,oy)
+        def p(s,q): q=np.array(q,float); return np.c_[s.o[0]+q[:,0]*k,s.o[1]-q[:,1]*k]
+        def l(s,q,t=3,c=1.,cl=False): cv2.polylines(ink,[(s.p(q)*16).astype(np.int32)],cl,c,t,cv2.LINE_AA,4)
+        def f(s,q,c=.35): cv2.fillPoly(wash,[(s.p(q)*16).astype(np.int32)],c,cv2.LINE_AA,4)
+        def r(s,x0,y0,x1,y1,t=3,c=1.,w=0):
+            q=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]; (s.f(q,w) if w else 0); s.l(q,t,c,True)
+        def c(s,x,y,r,t=3,c=1.): a=np.linspace(0,2*PI,90); s.l(np.c_[x+r*np.cos(a),y+r*np.sin(a)],t,c)
+        def d(s,q,t=2,c=.75,on=14,off=8):  # chain line
+            a,b=s.p(q); L=np.hypot(*(b-a)); n=int(L/(on+off)); u=(b-a)/L
+            for i in range(n+1): m=a+u*i*(on+off); e=a+u*min(L,i*(on+off)+on); cv2.line(ink,tuple(int(z*16) for z in m),tuple(int(z*16) for z in e),c,t,cv2.LINE_AA,4)
+    im=Image.new('L',(W,H)); dr=ImageDraw.Draw(im); JP=next((p for p in('/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf','/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc') if os.path.exists(p)),SERIF)
+    tx=lambda x,y,s,z,a='mm':dr.text((x,y),s,255,ImageFont.truetype(JP,z),anchor=a)
+    def dim(v,x0,x1,y,s=None):
+        v.l([(x0,y),(x1,y)],2,.8); [v.l([(x,y-140),(x,y+140)],2,.8) for x in(x0,x1)]; a=v.p([((x0+x1)/2,y)])[0]; tx(a[0],a[1]-15,s or f'{int(x1-x0)}',23)
+    # --- side elevation; engine faces left, rail at y=0
+    e=V(215,735); e.l([(-300,0),(17300,0)],4)
+    def wheel(x,r,n,t=4,crank=None):
+        e.c(x,r,r,t); e.c(x,r,r-75,2); e.c(x,r,r*.16 if n>8 else r*.2,3)
+        for i in range(n): a=2*PI*i/n+.1; e.l([(x+np.cos(a)*r*.17,r+np.sin(a)*r*.17),(x+np.cos(a)*(r-80),r+np.sin(a)*(r-80))],2)
+        e.d([(x,-250),(x,2*r+220)],2,.55)
+    DW=(3700,5650,7600); wheel(1500,470,10)
+    for x in DW: wheel(x,800,16)
+    TW=(11800,13550,15300)
+    for x in TW: wheel(x,430,10)
+    for x in DW: e.c(x+190,610,95,3); a=np.linspace(PI+.5,2*PI-1.5,16)+.9; e.f([(x+np.cos(z)*700,800+np.sin(z)*700) for z in a],.5)
+    e.r(3890,565,7790,655,3,1,.4); e.r(2180,820,2300,900,3); e.l([(2250,865),(5840,640)],4); e.l([(2250,820),(5840,590)],3); e.r(980,560,2050,1160,4,1,.45); e.r(1100,1160,1930,1420,3,1,.3); e.l([(2050,865),(2650,865)],4); e.c(2560,865,80,3); a=np.linspace(0,2*PI,40); e.l(np.c_[3300+260*np.cos(a),1330+150*np.sin(a)],3); e.l([(1930,1290),(3050,1330)],3)
+    e.r(450,1080,9350,1210,3); e.l([(700,1620),(2200,1620),(2450,1720),(8200,1720)],4)                         # frame, running board
+    e.r(1000,1800,2350,3060,4,1,.35); e.r(2350,1830,6700,3040,4,1,.22); e.l([(6700,3040),(8350,3090)],4); e.l([(6700,1720),(6850,1250),(8350,1250)],4); e.f([(6700,3040),(8350,3090),(8350,1250),(6850,1250),(6700,1720)],.28)
+    for x in(3100,3900,4700,5500,6300): e.l([(x,1830),(x,3040)],2); e.l([(x+45,1830),(x+45,3040)],2)
+    a=np.linspace(PI/2,1.5*PI,20); e.l(np.c_[1000+150*np.cos(a),2430+560*np.sin(a)],4); e.c(1130,3400,0,1)
+    e.l([(1380,3060),(1420,3620),(1330,3680),(1330,3760),(1880,3760),(1880,3680),(1790,3620),(1830,3060)],4); e.f([(1380,3060),(1420,3700),(1790,3700),(1830,3060)],.5)                   # chimney
+    a=np.linspace(0,PI,30)
+    for x,ww,hh in((3400,430,560),(5100,480,600)): q=np.c_[x+ww*np.sign(np.cos(a))*np.abs(np.cos(a))**.6,3040+hh*np.sin(a)**.6]; e.l(q,4); e.f(q,.4)
+    e.l([(6250,3060),(6250,3420),(6330,3520),(6410,3420),(6410,3060)],3); e.l([(6250,3240),(6410,3240)],2); e.l([(2400,2780),(8300,2830)],2)
+    e.r(8350,1210,9900,3180,4,1,.3); a=np.linspace(0,1,20); q=np.r_[np.c_[8180+1950*a,3560+110*np.sin(PI*a)],[(10130,3480),(8180,3480)]]; e.l(q,4,1,True); e.f(q,.5); e.l([(8350,3180),(8350,3480)],4); e.l([(9900,3180),(9900,3480)],4); e.r(8560,2350,9080,3050,3); e.r(9200,2350,9720,3050,3); e.l([(700,1080),(450,1080),(450,760),(150,420),(950,420),(980,560)],3); e.r(60,820,180,1330,3); e.l([(180,1090),(450,1090)],5)
+    e.l([(9350,1080),(10700,1080)],3); e.r(10650,900,16650,1080,3); e.r(10650,1080,16500,2520,4,1,.3); e.l([(10650,2520),(10850,2900),(14500,2900),(14700,2520)],4); q=[(11000,2900),(11900,3200),(13400,3230),(14300,2900)]; e.l(q,3); e.f(q,.55); e.r(10900,560,16200,900,3); e.r(16650,760,16900,1180,3)
+    for x in np.arange(10900,16500,700): e.l([(x,1130),(x,2470)],1,.6)
+    for x in np.arange(10800,16450,180): e.c(x,2440,16,2,.8); e.c(x,1140,16,2,.8)
+    e.d([(-200,2430),(9000,2430)],2,.6); dim(e,1500,3700,-520); dim(e,3700,5650,-520); dim(e,5650,7600,-520); dim(e,7600,11800,-520); dim(e,11800,13550,-520); dim(e,13550,15300,-520); dim(e,60,16900,-1000)
+    # --- plan
+    p=V(215,1085); p.d([(-300,0),(17300,0)],2,.8); p.r(700,-1250,8350,1250,4,1,.14); p.r(1000,-620,6700,620,3,1,.3); p.r(6700,-690,8350,690,3,1,.3); p.r(8180,-1330,10130,1330,4,1,.4); p.r(10650,-1300,16500,1300,4,1,.25); p.r(10850,-760,14500,760,3); p.r(300,-1150,700,1150,3); p.r(60,-1000,180,-800,3); p.r(60,800,180,1000,3); p.l([(180,-900),(300,-900)],4); p.l([(180,900),(300,900)],4); p.c(1605,0,275,4); p.c(1605,0,210,2); p.c(3400,0,430,4); p.c(5100,0,480,4); p.c(5100,0,300,2); p.c(6330,0,80,3); p.c(15400,0,300,3); p.r(10130,-420,10650,420,3)
+    for x in(3100,3900,4700,5500,6300): p.l([(x,-620),(x,620)],2)
+    for sg in(-1,1):
+        p.r(980,sg*680,2050,sg*1180,3,1,.3)
+        for x in DW: p.r(x-800,sg*980,x+800,sg*1110,2,.8)
+        for x in TW: p.r(x-430,sg*980,x+430,sg*1110,2,.6)
+    # --- end view and title block
+    f=V(2090,1765); f.l([(-1700,0),(1700,0)],3); f.d([(0,-200),(0,3950)],2,.8); f.c(0,2430,620,4); f.c(0,2430,470,3); f.c(0,2430,60,3); f.r(-1250,860,1250,1210,4,1,.35); f.l([(-1250,1620),(1250,1620)],4); f.l([(-1330,3180),(-1330,1620)],2); f.l([(1330,3180),(1330,1620)],2); a=np.linspace(0,1,20); f.l(np.c_[-1330+2660*a,3180+480*np.sin(PI*a)**.7],3); f.l([(-230,3040),(-190,3760),(190,3760),(230,3040)],4)
+    for sg in(-1,1): f.r(sg*560,0,sg*690,940,3); f.c(sg*980,870,300,3); f.c(sg*980,1290,130,3); f.c(sg*900,1090,140,3); f.l([(sg*1040,860),(sg*1040,500)],3)
+    for i in range(8): b=PI*i/4; f.c(545*np.cos(b),2430+545*np.sin(b),22,2)
+    b=V(230,1735)                                    # valve-gear detail left of the title
+    b.r(0,0,2600,1300,3,1,.25); b.r(300,220,2300,1080,3); b.r(1150,220,1350,1080,3,1,.6); b.l([(-300,650),(3900,650)],3); b.c(4400,650,520,4); b.c(4400,650,300,3); b.c(4400,650,120,3); b.d([(-450,650),(5200,650)],2,.6); dim(b,0,2600,-420); tx(b.o[0]+280,b.o[1]-185,'汽筩詳細',25)
+    T0,T1=1010,1700; cv2.rectangle(ink,(T0,1530),(T1,1810),1.,3,cv2.LINE_AA)
+    for y in(1650,1730): cv2.line(ink,(T0,y),(T1,y),1.,2,cv2.LINE_AA)
+    for x in(1240,1470): cv2.line(ink,(x,1650),(x,1810),1.,2,cv2.LINE_AA)
+    tx((T0+T1)/2,1592,'旅客用蒸汽機關車 組立圖',52); [tx(x,y,s,28) for x,y,s in((1125,1690,'縮尺 1/40'),(1355,1690,'大正九年四月'),(1585,1690,'第 二〇三 號'),(1125,1770,'製圖'),(1355,1770,'檢圖'),(1585,1770,'單位 粍'))]
+    tx(1230,150,'車輪配置 2-6-0　　動輪直徑 1600　　軌間 1067',34); tx(1230,1285,'平面圖',28); tx(1830,1745,'正面圖',26)
+    for m,t in((46,5),(62,2)): cv2.rectangle(ink,(m,m),(W-m,H-m),1.,t,cv2.LINE_AA)
+    n=noise(H,W,71,3,3,1.8); n2=noise(H,W,72,60,60,.7); L=np.clip(np.maximum(ink,np.asarray(im)/255.)*(.90+.10*n2),0,1); base=ramp(.45+.07*n+.03*n2,C('16304f','23456b','33597f','55789a')); base=mix(base,base*1.35+.03,wash)
+    y,x=np.mgrid[0:H,0:W]; col=mix(base,np.array(C('dfe6e4')[0]),L*.90); fold=np.zeros((H,W))
+    for q in(W/3,2*W/3): fold+=np.exp(-((x-q)/3.)**2)
+    fold+=np.exp(-((y-H/2)/3.)**2); col=mix(col,np.array([.62,.68,.72]),np.clip(fold*(.30+.12*n2),0,.6)); d=np.minimum.reduce([x,y,W-1-x,H-1-y]).astype(float); col=mix(col,np.array([.66,.68,.66]),ss(16,0,d+6*n2+4*n)*.45); save('plan.jpg',col,90)
 if __name__=='__main__':
-    for n in(sys.argv[1:] or['wood','cloth','rug','glass','china','paper','misc']): globals()['do_'+n](); print(n)
+    for n in(sys.argv[1:] or['wood','cloth','rug','glass','china','paper','misc','back']): globals()['do_'+n](); print(n)

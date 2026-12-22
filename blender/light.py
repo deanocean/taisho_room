@@ -19,8 +19,8 @@ def build_mats(bake=False):
             t=tex(d['tex']); mx=N('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1; L(t.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(*d['col'],1); col=mx.outputs[2]
         if d.get('window') or d.get('emit'):
             e=N('ShaderNodeEmission'); L(col,e.inputs[0]); e.inputs[1].default_value=0
-            lp=N('ShaderNodeLightPath'); ma=N('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; L(lp.outputs['Is Camera Ray'],ma.inputs[0]); L(ma.outputs[0],e.inputs[1]); NODE.setdefault(k if k=='rear' else 'win' if d.get('window') else 'shade',[]).append(ma)
-            if d.get('emit'): e.inputs[0].default_value=(1,.6,.2,1); mu=N('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1; L(col,mu.inputs[6]); mu.inputs[7].default_value=(1,.70,.34,1); L(mu.outputs[2],e.inputs[0])
+            lp=N('ShaderNodeLightPath'); ma=N('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; L(lp.outputs['Is Camera Ray'],ma.inputs[0]); L(ma.outputs[0],e.inputs[1]); NODE.setdefault(k if k in('rear','glass_door','tulip') else 'win' if d.get('window') else 'shade',[]).append(ma)
+            if d.get('emit'): e.inputs[0].default_value=(1,.6,.2,1); warm=(1,.80,.55,1) if d.get('ceil') else (1,.70,.34,1); mu=N('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1; L(col,mu.inputs[6]); mu.inputs[7].default_value=warm; L(mu.outputs[2],e.inputs[0])
             g=N('ShaderNodeBsdfPrincipled'); L(col,g.inputs['Base Color']) if d.get('emit') else g.inputs['Base Color'].__setattr__('default_value',(.02,.02,.02,1)); g.inputs['Roughness'].default_value=d['rough']; ad=N('ShaderNodeAddShader'); L(e.outputs[0],ad.inputs[0]); L(g.outputs[0],ad.inputs[1]); L(ad.outputs[0],out.inputs[0])
         elif d.get('glass'):
             g=N('ShaderNodeBsdfGlass'); g.inputs[0].default_value=(*d['col'],1); g.inputs['IOR'].default_value=1.02 if k in('lens','cglass') else 1.33; g.inputs['Roughness'].default_value=0
@@ -49,11 +49,13 @@ def build_mats(bake=False):
             continue
         ob.data.materials.clear(); ob.data.materials.append(NEW[ob['mat']])
         if MATS[ob['mat']].get('glass') : ob.visible_shadow=False
-        if ob['mat']=='shade': ob.visible_shadow=False; 
+        if ob['mat'] in('shade','tulip'): ob.visible_shadow=False; 
 LOBJ={}
-def lights(day,lamp):
+def lights(day,lamp,ceil=0.):
     if not LOBJ:
         build_mats(globals().get('BAKE',False))
+        for i,p in enumerate(LT):
+            l=bpy.data.lights.new(f'ceil{i}','POINT'); l.shadow_soft_size=.03; l.color=(1,.76,.50); ob=bpy.data.objects.new(f'ceil{i}',l); ob.location=p; bpy.context.scene.collection.objects.link(ob); LOBJ[f'ceil{i}']=ob
         # opaque collar under the shade keeps the pool of light shaped like the photo
         for n,z,en in(('bulbA',.46,1.),('bulbB',.46,1.)):
             l=bpy.data.lights.new(n,'POINT'); l.shadow_soft_size=.028; l.color=(1,.70,.42); ob=bpy.data.objects.new(n,l); ob.location=(LX+(.05 if n=='bulbA' else -.05),LY,LZ+z); bpy.context.scene.collection.objects.link(ob); LOBJ[n]=ob
@@ -66,6 +68,9 @@ def lights(day,lamp):
     for e in NODE['rear']: st(e,2*day,DAY*4*day)
     for e in NODE['shade']: st(e,1.5*lamp,2.*lamp)
     for n in('bulbA','bulbB'): LOBJ[n].data.energy=5.*lamp; LOBJ[n].hide_render=lamp==0
+    for e in NODE['glass_door']: st(e,.62*day,.62*day)
+    for e in NODE['tulip']: st(e,2.6*ceil,1.5*ceil)
+    for i in range(len(LT)): LOBJ[f'ceil{i}'].data.energy=9.*ceil; LOBJ[f'ceil{i}'].hide_render=ceil==0
 def cycles(spp,denoise=True):
     s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.02; c.use_denoising=denoise; c.max_bounces=8; c.diffuse_bounces=5; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=12; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.use_light_tree=True
     s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.25

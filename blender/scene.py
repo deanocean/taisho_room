@@ -54,16 +54,10 @@ box('corner',(-.012,-.012,(CAP+H)/2),(.055,.055,H-CAP),WD,'room',grain=2); box('
 box('post',(XB1-.0,-.0,H/2),(.10,.07,H),WD,'room',grain=2); box('post2',(XB1-.045,-.02,H/2),(.03,.06,H),WD,'room',grain=2); box('postL',(XB0+.0,-.0,H/2),(.10,.07,H),WD,'room',grain=2)
 leftw=loc((X0,Y0),(0,1),(1,0)); wains(leftw,-Y0,9); quad('wall',leftw,0,-Y0,CAP,H,'paper','room',su=.52,sv=.52)
 bl=loc((XB0,0),(-1,0),(0,-1)); wains(bl,XB0-X0,3); quad('wall',bl,0,XB0-X0,CAP,H,'paper','room',su=.52,sv=.52)
-rear=loc((0,Y0),(-1,0),(0,1)); D0,D1=.75,1.65  # door
-quad('wall',rear,0,-X0,2.15,H,'paper','room',su=.52,sv=.52); wains(rear,D0,2); quad('wall',rear,0,D0,CAP,2.15,'paper','room',su=.52,sv=.52)
-WX0,WX1=2.35,3.61; r2=loc((-D1,Y0),(-1,0),(0,1)); wains(r2,-X0-D1,8); quad('wall',rear,D1,WX0,CAP,2.15,'paper','room',su=.52,sv=.52); quad('wall',rear,WX1,-X0,CAP,2.15,'paper','room',su=.52,sv=.52)
-M,o=rear; k=dict(M=M,o=o)
-for s in(D0+.05,D1-.05): box('jamb',(s,.03,1.09),(.10,.06,2.18),WD,'room',**k)
-box('lintel',((D0+D1)/2,.035,2.17),(D1-D0+.06,.075,.12),WD,'room',**k)
-for s0,s1,z0,z1 in((D0+.1,D1-.1,0,2.11),): quad('doorback',rear,s0,s1,z0,z1,WD,'room',d=.004,su=.55,sv=1.1)
-for z,h in((.12,.24),(.86,.16),(1.4,.12),(2.04,.14)): box('drail',((D0+D1)/2,.016,z),(D1-D0-.2,.024,h),WD,'room',**k)
-for s in(D0+.155,(D0+D1)/2,D1-.155): box('dstile',(s,.0165,1.05),(.11,.025,2.1),WD,'room',grain=2,**k)
-lathe('knob',[(0,.07),(.018,.068),(.027,.055),(.024,.042),(.012,.034),(.01,.012),(.024,.006),(.026,0)],'brass','furn',24,xf=(np.asarray(M)@np.array([[1,0,0],[0,0,1],[0,-1,0]]),np.asarray(M)@np.array([D1-.155,.028,1.0])+o))
+rear=loc((0,Y0),(-1,0),(0,1)); D0,D1,DH=.52,2.12,2.17  # cased opening of the pocket doors (built in backroom.py)
+quad('wall',rear,0,-X0,DH,H,'paper','room',su=.52,sv=.52); wains(rear,D0,2); quad('wall',rear,0,D0,CAP,DH,'paper','room',su=.52,sv=.52)
+WX0,WX1=2.35,3.61; r2=loc((-D1,Y0),(-1,0),(0,1)); wains(r2,-X0-D1,7); quad('wall',rear,D1,WX0,CAP,DH,'paper','room',su=.52,sv=.52); quad('wall',rear,WX1,-X0,CAP,DH,'paper','room',su=.52,sv=.52); quad('wall',rear,WX0,WX1,2.09,DH,'paper','room',su=.52,sv=.52)
+for _ in range(11): R.uniform(0,1,2)  # keeps the random grain offsets of everything built after this point
 # floor, ceiling
 fl=[(X0,Y0),(0,Y0),(0,0),(XB1,0),(CX1,BD),(CX0,BD),(XB0,0),(X0,0)]
 make('floor',[(x,y,0) for x,y in fl],[range(8)],[(y/1.9*1.,x/1.9) for x,y in fl],'floor','room',smooth=False)
@@ -104,5 +98,5 @@ for s,z,ww,h in(((WX0+WX1)/2,CAP-.0,WX1-WX0,.04),((WX0+WX1)/2,2.13,WX1-WX0+.1,.0
 for i in range(2):
     a=WX0+.05+i*.62; quad('gr',rear,a,a+.54,CAP+.03,2.09,'rear','win',d=-.01,uv=[(1,0),(0,0),(0,1),(1,1)])
 for s in(WX0+.02,(WX0+WX1)/2,WX1-.02): box('rwm',(s,.012,1.68),(.075,.05,.86),WD,'room',grain=2,M=rear[0],o=rear[1])
-exec(open(os.path.join(HERE,'furniture.py')).read()); exec(open(os.path.join(HERE,'tabletop.py')).read())
+exec(open(os.path.join(HERE,'furniture.py')).read()); exec(open(os.path.join(HERE,'tabletop.py')).read()); exec(open(os.path.join(HERE,'backroom.py')).read())
 json.dump(MATS,open(os.path.join(HERE,'mats.json'),'w'),indent=0)

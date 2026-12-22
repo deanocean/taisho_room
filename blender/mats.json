@@ -760,5 +760,105 @@
 "ns": 1,
 "rt": null,
 "window": 1
+},
+"glass_door": {
+"tex": "glass_door.jpg",
+"col": [
+1,
+0.97,
+0.92
+],
+"rough": 0.2,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1,
+"k": 0.62
+},
+"olive": {
+"tex": "velvet_olive.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.85,
+"metal": 0,
+"n": "velvet_n.jpg",
+"ns": 0.5,
+"rt": null,
+"sheen": [
+0.42,
+0.36,
+0.24
+]
+},
+"oak": {
+"tex": "mahog.jpg",
+"col": [
+0.46,
+0.42,
+0.38
+],
+"rough": 0.33,
+"metal": 0,
+"n": "walnut_n.jpg",
+"ns": 0.45,
+"rt": null
+},
+"oak_lt": {
+"tex": "edges.jpg",
+"col": [
+0.8,
+0.56,
+0.31
+],
+"rough": 0.42,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"tulip": {
+"tex": "tulip.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.3,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"emit": 1,
+"ceil": 1
+},
+"plan": {
+"tex": "plan.jpg",
+"col": [
+0.8,
+0.77,
+0.7
+],
+"rough": 0.85,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"planback": {
+"tex": null,
+"col": [
+0.62,
+0.64,
+0.62
+],
+"rough": 0.9,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
 }
 }
