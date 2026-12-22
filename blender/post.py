@@ -16,8 +16,8 @@ def fill(a,m):
 enc=lambda x:np.where(x<=.0031308,12.92*x,1.055*np.maximum(x,1e-9)**(1/2.4)-.055)
 def main():
     sc={}
-    for l in('day','lamp'):
-        for g in('room','furn','books','cloth','small','top'):
+    for l in('day','lamp','ceil'):
+        for g in('room','furn','books','cloth','small','top','extra','cush'):
             a=np.load(f'{RAW}/{g}_{l}.npy').astype(np.float32); m=a[...,3]>.5; a=np.nan_to_num(a[...,:3]); a=fill(np.minimum(a,12),m.astype(np.float32)); n=np.abs(np.diff(a,axis=0)).mean(); b=np.maximum(denoise(a),0); b=fill(b,m.astype(np.float32)); print(g,l,'noise',n,np.abs(np.diff(b,axis=0)).mean(),'mean',a[m].mean(),b[m].mean())
             k=float(np.percentile(b[m],99.985)); sc[f'{g}_{l}']=k; e=enc(np.clip(b/k,0,1)); Image.fromarray((e[::-1]*255+.5).astype(np.uint8)).save(f'{OUT}/{g}_{l}.webp',quality=88,method=5)
         a=np.load(f'{RAW}/pano_{l}.npy'); k=float(min(a.max(),6)); sc['pano_'+l]=k; Image.fromarray((enc(np.roll(np.clip(a[::-1]/k,0,1),-a.shape[1]//4,1))*255+.5).astype(np.uint8)).save(f'{OUT}/pano_{l}.webp',quality=90,method=5)
