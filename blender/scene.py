@@ -8,7 +8,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 # material table, shared with the web viewer
 def m(tex=None,col=(1,1,1),rough=.5,metal=0,n=None,ns=1,rt=None,**k): return dict(tex=tex,col=col,rough=rough,metal=metal,n=n,ns=ns,rt=rt,**k)
 MATS=dict(
- walnut=m('walnut.jpg',(.80,.79,.80),rough=.36,n='walnut_n.jpg',ns=.5), walnut_dk=m('walnut.jpg',(.50,.47,.46),.38,n='walnut_n.jpg',ns=.5), mahog=m('mahog.jpg',(.62,.52,.46),.27,n='walnut_n.jpg',ns=.35),
+ walnut=m('walnut.jpg',(.72,.76,.79),rough=.36,n='walnut_n.jpg',ns=.5), walnut_dk=m('walnut.jpg',(.46,.46,.47),.38,n='walnut_n.jpg',ns=.5), mahog=m('mahog.jpg',(.62,.52,.46),.27,n='walnut_n.jpg',ns=.35),
  floor=m('floor.jpg',(.85,.8,.78),rt='floor_r.jpg',rough=1,n='floor_n.jpg',ns=.6), table=m('table.jpg',rough=1,rt='table_r.jpg',n='table_n.jpg',ns=.7,refl=1),
  paper=m('wallpaper.jpg',(.93,.9,.84),rough=.85,n='wallpaper_n.jpg',ns=.6), plaster=m(col=(.72,.67,.58),rough=.95),
  rug=m('rug.jpg',(.80,.75,.72),rough=.97,n='rug_n.jpg',ns=.6,nrep=(3,4.5)), velvet=m('velvet.jpg',(.80,.68,.70),rough=.85,n='velvet_n.jpg',ns=.5,sheen=(.75,.16,.22)),

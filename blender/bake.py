@@ -3,7 +3,7 @@ import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); BAKE=True
 exec(open(os.path.join(HERE,'scene.py')).read().replace('__file__','HERE+"/x"')); exec(open(os.path.join(HERE,'light.py')).read())
 import time
 OUT=os.path.join(HERE,'..','assets'); RAW=os.environ.get('RAW',os.path.join(HERE,'raw')); os.makedirs(RAW,exist_ok=True)
-SIZE=dict(room=(3072,3072),furn=(3072,3072),cloth=(1024,1024),books=(2048,2048),small=(2048,2048),top=(2048,760))
+SIZE=dict(room=(3072,3072),furn=(3072,3072),cloth=(1024,1024),books=(2048,2048),small=(3072,3072),top=(2048,760))
 GRP=[*SIZE,'win','lamp','glassy','pend']; BL=f'{RAW}/scene.blend'
 def prep():
     """join every group, unwrap it for light maps and freeze the result: later steps all read this file"""

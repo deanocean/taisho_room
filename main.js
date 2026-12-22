@@ -38,7 +38,7 @@ function patch(m,extra={}){
       .replace(/vec4 envMapColor = textureCubeUV\(\s*envMap,\s*envMapRotation \* reflectVec,\s*roughness\s*\);\s*return envMapColor\.rgb \* envMapIntensity;/,`
         vec3 iv=1./reflectVec,a=(bMax-vW)*iv,b=(bMin-vW)*iv,mx=max(a,b);float d=max(min(mx.x,min(mx.y,mx.z)),.0);
         vec3 pv=normalize(vW+reflectVec*d-probe);
-        vec3 eA=textureCubeUV(envMap,pv,roughness).rgb*kA*uDay*occ(gA,.16),eB=textureCubeUV(envB,pv,roughness).rgb*kB*uLamp*occ(gB,.05);
+        vec3 eA=textureCubeUV(envMap,pv,roughness).rgb*kA*uDay*max(occ(gA,.16),metalnessFactor*.55),eB=textureCubeUV(envB,pv,roughness).rgb*kB*uLamp*max(occ(gB,.05),metalnessFactor*.35);
         #ifdef PLANAR
           vec4 p=mRefl*vec4(vW,1.);vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 c=p.xy/p.w+wn.xz*.05;vec3 r=vec3(0.);float l=1.2+roughness*6.,w=0.;
           for(int i=-3;i<=3;i++){float g=exp(-float(i*i)*.16);r+=g*textureLod(tRefl,c+vec2(0.,float(i)*.011*roughness/.36),l).rgb;w+=g;}
@@ -117,7 +117,7 @@ const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{v
  vec3 b(float l){vec2 d=px*exp2(l);vec3 c=textureLod(t,u,l).rgb*4.;c+=(textureLod(t,u+vec2(d.x,0.),l)+textureLod(t,u-vec2(d.x,0.),l)+textureLod(t,u+vec2(0.,d.y),l)+textureLod(t,u-vec2(0.,d.y),l)).rgb*2.;c+=(textureLod(t,u+d,l)+textureLod(t,u-d,l)+textureLod(t,u+vec2(d.x,-d.y),l)+textureLod(t,u+vec2(-d.x,d.y),l)).rgb;return c/16.;}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+s)*43758.5453);}
  void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 g=(b(2.)+b(3.)+b(4.)+b(5.)+b(6.))/5.;c=mix(c,g,.075);
-  c=AgXToneMapping(c);float L=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(L),c,1.16),0.);c=pow(c,vec3(1.18))*1.10;
+  c=AgXToneMapping(c);float L=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(L),c,1.16),0.);c=pow(c,vec3(1.22))*1.10;
   vec2 v=(u-.5);c*=1.-.42*dot(v,v);c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c+=(h(gl_FragCoord.xy)-.5)*.018;gl_FragColor=vec4(c,1.);}`});
 const ps=new T.Scene(),pc=new T.Camera();ps.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 
@@ -161,7 +161,7 @@ function light(dt){const k=1-Math.exp(-dt*3.2),k2=1-Math.exp(-dt*12);L.d+=((nigh
   for(const m of winMats)m.color.copy(m.userData.base).multiply(U.uDay.value);
   shadeMat.color.setRGB(1.75*L.l+.20*U.uDay.value.r,1.18*L.l+.18*U.uDay.value.g,.56*L.l+.15*U.uDay.value.b);
   steam.material.uniforms.l.value=.12+.88*L.d;post.uniforms.ex.value=EX*(1+.55*(1-L.d))}
-let EX=+(q.get('ex')||1.55);
+let EX=+(q.get('ex')||1.4);
 
 // ---------- loop ----------
 let dpr=Math.min(devicePixelRatio||1,2),slow=0;
