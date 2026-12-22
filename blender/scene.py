@@ -8,10 +8,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 # material table, shared with the web viewer
 def m(tex=None,col=(1,1,1),rough=.5,metal=0,n=None,ns=1,rt=None,**k): return dict(tex=tex,col=col,rough=rough,metal=metal,n=n,ns=ns,rt=rt,**k)
 MATS=dict(
- walnut=m('walnut.jpg',(.72,.76,.79),rough=.36,n='walnut_n.jpg',ns=.5), walnut_dk=m('walnut.jpg',(.46,.46,.47),.38,n='walnut_n.jpg',ns=.5), mahog=m('mahog.jpg',(.62,.52,.46),.27,n='walnut_n.jpg',ns=.35),
- floor=m('floor.jpg',(.85,.8,.78),rt='floor_r.jpg',rough=1,n='floor_n.jpg',ns=.6), table=m('table.jpg',rough=1,rt='table_r.jpg',n='table_n.jpg',ns=.7,refl=1),
+ walnut=m('walnut.jpg',(.60,.70,.74),rough=.36,n='walnut_n.jpg',ns=.5), walnut_dk=m('walnut.jpg',(.40,.45,.47),.38,n='walnut_n.jpg',ns=.5), mahog=m('mahog.jpg',(.56,.54,.52),.27,n='walnut_n.jpg',ns=.35),
+ floor=m('floor.jpg',(.85,.8,.78),rt='floor_r.jpg',rough=1,n='floor_n.jpg',ns=.6), table=m('table.jpg',(.84,.92,.98),rough=1,rt='table_r.jpg',n='table_n.jpg',ns=.7,refl=1),
  paper=m('wallpaper.jpg',(.93,.9,.84),rough=.85,n='wallpaper_n.jpg',ns=.6), plaster=m(col=(.72,.67,.58),rough=.95),
- rug=m('rug.jpg',(.80,.75,.72),rough=.97,n='rug_n.jpg',ns=.6,nrep=(3,4.5)), velvet=m('velvet.jpg',(.80,.68,.70),rough=.85,n='velvet_n.jpg',ns=.5,sheen=(.75,.16,.22)),
+ rug=m('rug.jpg',(.80,.75,.72),rough=.97,n='rug_n.jpg',ns=.6,nrep=(3,4.5)), velvet=m('velvet.jpg',(.62,.40,.50),rough=.85,n='velvet_n.jpg',ns=.5,sheen=(.75,.16,.22)),
  drape=m('lace.webp',(.82,.71,.62),rough=.9,trans=.35,opaque=1), sheer=m('lace.webp',(.95,.93,.88),rough=.9,trans=.6,alpha=1),
  por=m(col=(.88,.84,.77),rough=.10), pot=m('pot.jpg',rough=.10), lid=m('lid.jpg',rough=.10), sugar=m('sugar.jpg',rough=.10), cup=m('cup.jpg',rough=.10), plate=m('plate.jpg',rough=.10), saucer=m('saucer.jpg',rough=.10),
  gilt=m(col=(.72,.52,.26),rough=.28,metal=1), gold=m(col=(.86,.62,.28),rough=.20,metal=1), brass=m(col=(.42,.30,.14),rough=.34,metal=1), silver=m(col=(.62,.58,.52),rough=.2,metal=1), iron=m(col=(.10,.09,.08),rough=.45,metal=.8),

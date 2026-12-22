@@ -4,7 +4,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches||q.has('still'
 const canvas=$('#view');
 
 // ---------- loading, with real byte progress ----------
-let got=0; const EXPECT=36e6;
+let got=0; const EXPECT=34.8e6;
 const tick=n=>{got+=n;$('#bar').style.width=Math.min(98,got/EXPECT*100)+'%'};
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);
   const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;tick(value.length)}
@@ -38,7 +38,7 @@ function patch(m,extra={}){
       .replace(/vec4 envMapColor = textureCubeUV\(\s*envMap,\s*envMapRotation \* reflectVec,\s*roughness\s*\);\s*return envMapColor\.rgb \* envMapIntensity;/,`
         vec3 iv=1./reflectVec,a=(bMax-vW)*iv,b=(bMin-vW)*iv,mx=max(a,b);float d=max(min(mx.x,min(mx.y,mx.z)),.0);
         vec3 pv=normalize(vW+reflectVec*d-probe);
-        vec3 eA=textureCubeUV(envMap,pv,roughness).rgb*kA*uDay*max(occ(gA,.16),metalnessFactor*.55),eB=textureCubeUV(envB,pv,roughness).rgb*kB*uLamp*max(occ(gB,.05),metalnessFactor*.35);
+        vec3 eA=textureCubeUV(envMap,pv,roughness).rgb*kA*uDay*max(occ(gA,.16),metalness*.55),eB=textureCubeUV(envB,pv,roughness).rgb*kB*uLamp*max(occ(gB,.05),metalness*.35);
         #ifdef PLANAR
           vec4 p=mRefl*vec4(vW,1.);vec3 wn=inverseTransformDirection(normal,viewMatrix);vec2 c=p.xy/p.w+wn.xz*.05;vec3 r=vec3(0.);float l=1.2+roughness*6.,w=0.;
           for(int i=-3;i<=3;i++){float g=exp(-float(i*i)*.16);r+=g*textureLod(tRefl,c+vec2(0.,float(i)*.011*roughness/.36),l).rgb;w+=g;}
@@ -117,7 +117,7 @@ const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{v
  vec3 b(float l){vec2 d=px*exp2(l);vec3 c=textureLod(t,u,l).rgb*4.;c+=(textureLod(t,u+vec2(d.x,0.),l)+textureLod(t,u-vec2(d.x,0.),l)+textureLod(t,u+vec2(0.,d.y),l)+textureLod(t,u-vec2(0.,d.y),l)).rgb*2.;c+=(textureLod(t,u+d,l)+textureLod(t,u-d,l)+textureLod(t,u+vec2(d.x,-d.y),l)+textureLod(t,u+vec2(-d.x,d.y),l)).rgb;return c/16.;}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+s)*43758.5453);}
  void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 g=(b(2.)+b(3.)+b(4.)+b(5.)+b(6.))/5.;c=mix(c,g,.075);
-  c=AgXToneMapping(c);float L=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(L),c,1.16),0.);c=pow(c,vec3(1.22))*1.10;
+  c=AgXToneMapping(c);float L=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(L),c,1.06),0.);c=pow(c,vec3(1.22))*1.10;
   vec2 v=(u-.5);c*=1.-.42*dot(v,v);c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c+=(h(gl_FragCoord.xy)-.5)*.018;gl_FragColor=vec4(c,1.);}`});
 const ps=new T.Scene(),pc=new T.Camera();ps.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 
@@ -125,7 +125,7 @@ const ps=new T.Scene(),pc=new T.Camera();ps.add(new T.Mesh(new T.PlaneGeometry(2
 const cam=new T.PerspectiveCamera(37.85,1.5,.03,30);
 const yaw=54*Math.PI/180,VIEWS={
  photo:['照片視角',[-3.6306,-3.3647,1.25],[-2.55,-1.878,.992]],tea:['茶桌',[-2.98,-2.78,1.17],[-2.68,-1.93,.77]],book:['花與書',[-2.02,-2.62,1.10],[-2.36,-1.95,.82]],
- window:['窗邊',[-1.75,-1.95,1.38],[-2.25,.1,1.05]],lamp:['檯燈',[-1.62,-1.72,1.36],[-.25,-.62,1.12]],shelf:['書櫃',[-2.1,-2.9,1.45],[-.2,-1.75,1.25]],back:['回望房間',[-.75,-.75,1.6],[-3.,-2.75,.95]]};
+ window:['窗邊',[-1.75,-1.95,1.38],[-2.25,.1,1.05]],lamp:['燈下',[-1.62,-1.72,1.36],[-.25,-.62,1.12]],shelf:['書櫃',[-2.1,-2.9,1.45],[-.2,-1.75,1.25]],back:['回望房間',[-.75,-.75,1.6],[-3.,-2.75,.95]]};
 const cur={t:new T.Vector3(),yaw:0,pit:0,d:1},goal={t:new T.Vector3(),yaw:0,pit:0,d:1};let fly=null,view='photo';
 const sph=(p,t)=>{const v=p.clone().sub(t),d=v.length();return{yaw:Math.atan2(v.x,v.z),pit:Math.asin(v.y/d),d}};
 const place=(o,out)=>out.set(Math.sin(o.yaw)*Math.cos(o.pit),Math.sin(o.pit),Math.cos(o.yaw)*Math.cos(o.pit)).multiplyScalar(o.d).add(o.t);
@@ -157,11 +157,11 @@ let lampOn=true,night=false,L={d:1,l:1};
 const lamp=v=>{lampOn=v;$('#lamp').setAttribute('aria-pressed',v)},dark=v=>{night=v;$('#night').setAttribute('aria-pressed',v)};
 $('#lamp').onclick=()=>lamp(!lampOn);$('#night').onclick=()=>dark(!night);
 function light(dt){const k=1-Math.exp(-dt*3.2),k2=1-Math.exp(-dt*12);L.d+=((night?0:1)-L.d)*k;L.l+=((lampOn?1:0)-L.l)*k2;
-  U.uDay.value.setRGB(.012+.988*L.d,.018+.982*L.d,.034+.966*L.d);U.uLamp.value=L.l*1.5;
+  U.uDay.value.setRGB(.045+.955*L.d,.062+.938*L.d,.105+.895*L.d);U.uLamp.value=L.l*1.5;
   for(const m of winMats)m.color.copy(m.userData.base).multiply(U.uDay.value);
   shadeMat.color.setRGB(1.75*L.l+.20*U.uDay.value.r,1.18*L.l+.18*U.uDay.value.g,.56*L.l+.15*U.uDay.value.b);
   steam.material.uniforms.l.value=.12+.88*L.d;post.uniforms.ex.value=EX*(1+.55*(1-L.d))}
-let EX=+(q.get('ex')||1.4);
+let EX=+(q.get('ex')||1.55);
 
 // ---------- loop ----------
 let dpr=Math.min(devicePixelRatio||1,2),slow=0;
