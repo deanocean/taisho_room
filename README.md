@@ -2,6 +2,8 @@
 
 依照一張大正時代洋館書房的照片，按真實尺寸重建的即時 3D 場景。
 
+本專案的建模、材質、光線烘焙與網頁程式，由 Anthropic 的 Claude Opus 5.6 透過 Claude Code 製作。
+
 ## 觀看
 
 線上版（GitHub Pages）：<https://deanocean.github.io/taisho_room/>
