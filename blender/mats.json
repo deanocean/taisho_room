@@ -1,0 +1,764 @@
+{
+"walnut": {
+"tex": "walnut.jpg",
+"col": [
+0.8,
+0.79,
+0.8
+],
+"rough": 0.36,
+"metal": 0,
+"n": "walnut_n.jpg",
+"ns": 0.5,
+"rt": null
+},
+"walnut_dk": {
+"tex": "walnut.jpg",
+"col": [
+0.5,
+0.47,
+0.46
+],
+"rough": 0.38,
+"metal": 0,
+"n": "walnut_n.jpg",
+"ns": 0.5,
+"rt": null
+},
+"mahog": {
+"tex": "mahog.jpg",
+"col": [
+0.62,
+0.52,
+0.46
+],
+"rough": 0.27,
+"metal": 0,
+"n": "walnut_n.jpg",
+"ns": 0.35,
+"rt": null
+},
+"floor": {
+"tex": "floor.jpg",
+"col": [
+0.85,
+0.8,
+0.78
+],
+"rough": 1,
+"metal": 0,
+"n": "floor_n.jpg",
+"ns": 0.6,
+"rt": "floor_r.jpg"
+},
+"table": {
+"tex": "table.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 1,
+"metal": 0,
+"n": "table_n.jpg",
+"ns": 0.7,
+"rt": "table_r.jpg",
+"refl": 1
+},
+"paper": {
+"tex": "wallpaper.jpg",
+"col": [
+0.93,
+0.9,
+0.84
+],
+"rough": 0.85,
+"metal": 0,
+"n": "wallpaper_n.jpg",
+"ns": 0.6,
+"rt": null
+},
+"plaster": {
+"tex": null,
+"col": [
+0.72,
+0.67,
+0.58
+],
+"rough": 0.95,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"rug": {
+"tex": "rug.jpg",
+"col": [
+0.8,
+0.75,
+0.72
+],
+"rough": 0.97,
+"metal": 0,
+"n": "rug_n.jpg",
+"ns": 0.6,
+"rt": null,
+"nrep": [
+3,
+4.5
+]
+},
+"velvet": {
+"tex": "velvet.jpg",
+"col": [
+0.8,
+0.68,
+0.7
+],
+"rough": 0.85,
+"metal": 0,
+"n": "velvet_n.jpg",
+"ns": 0.5,
+"rt": null,
+"sheen": [
+0.75,
+0.16,
+0.22
+]
+},
+"drape": {
+"tex": "lace.webp",
+"col": [
+0.82,
+0.71,
+0.62
+],
+"rough": 0.9,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.35,
+"opaque": 1
+},
+"sheer": {
+"tex": "lace.webp",
+"col": [
+0.95,
+0.93,
+0.88
+],
+"rough": 0.9,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.6,
+"alpha": 1
+},
+"por": {
+"tex": null,
+"col": [
+0.88,
+0.84,
+0.77
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"pot": {
+"tex": "pot.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"lid": {
+"tex": "lid.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"sugar": {
+"tex": "sugar.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"cup": {
+"tex": "cup.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"plate": {
+"tex": "plate.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"saucer": {
+"tex": "saucer.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.1,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"gilt": {
+"tex": null,
+"col": [
+0.72,
+0.52,
+0.26
+],
+"rough": 0.28,
+"metal": 1,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"gold": {
+"tex": null,
+"col": [
+0.86,
+0.62,
+0.28
+],
+"rough": 0.2,
+"metal": 1,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"brass": {
+"tex": null,
+"col": [
+0.42,
+0.3,
+0.14
+],
+"rough": 0.34,
+"metal": 1,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"silver": {
+"tex": null,
+"col": [
+0.62,
+0.58,
+0.52
+],
+"rough": 0.2,
+"metal": 1,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"iron": {
+"tex": null,
+"col": [
+0.1,
+0.09,
+0.08
+],
+"rough": 0.45,
+"metal": 0.8,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"tea": {
+"tex": null,
+"col": [
+0.3,
+0.075,
+0.018
+],
+"rough": 0.03,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"linen": {
+"tex": "linen.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.95,
+"metal": 0,
+"n": "linen_n.jpg",
+"ns": 0.7,
+"rt": null
+},
+"castella": {
+"tex": "castella.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.95,
+"metal": 0,
+"n": "castella_n.jpg",
+"ns": 0.8,
+"rt": null
+},
+"crust": {
+"tex": "crust.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.55,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"cookie": {
+"tex": "cookie.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0,
+"n": "cookie_n.jpg",
+"ns": 0.8,
+"rt": null
+},
+"pageL": {
+"tex": "pageL.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"pageR": {
+"tex": "pageR.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.9,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"edges": {
+"tex": "edges.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.95,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"cover": {
+"tex": null,
+"col": [
+0.13,
+0.06,
+0.03
+],
+"rough": 0.6,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"spines": {
+"tex": "spines.jpg",
+"col": [
+0.8,
+0.76,
+0.72
+],
+"rough": 0.5,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"etching": {
+"tex": "etching.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.8,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"dial": {
+"tex": "clock.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.45,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"black": {
+"tex": null,
+"col": [
+0.012,
+0.01,
+0.009
+],
+"rough": 0.35,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"bisque": {
+"tex": null,
+"col": [
+0.75,
+0.7,
+0.6
+],
+"rough": 0.6,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"petal_w": {
+"tex": "petal_w.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.7,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.3,
+"two": 1
+},
+"petal_p": {
+"tex": "petal_p.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.7,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.25,
+"two": 1
+},
+"petal_v": {
+"tex": "petal_v.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.7,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.35,
+"two": 1
+},
+"leaf": {
+"tex": "leaf.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.35,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"trans": 0.12,
+"two": 1
+},
+"stem": {
+"tex": null,
+"col": [
+0.16,
+0.24,
+0.07
+],
+"rough": 0.5,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"bud": {
+"tex": null,
+"col": [
+0.86,
+0.84,
+0.72
+],
+"rough": 0.7,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"stamen": {
+"tex": null,
+"col": [
+0.85,
+0.6,
+0.14
+],
+"rough": 0.7,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null
+},
+"shade": {
+"tex": "shade.jpg",
+"col": [
+1,
+1,
+1
+],
+"rough": 0.25,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"emit": 1
+},
+"vglass": {
+"tex": null,
+"col": [
+0.97,
+0.8,
+0.45
+],
+"rough": 0.03,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"glass": 1
+},
+"water": {
+"tex": null,
+"col": [
+0.98,
+0.93,
+0.75
+],
+"rough": 0.03,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"glass": 1
+},
+"cglass": {
+"tex": null,
+"col": [
+0.95,
+0.97,
+0.96
+],
+"rough": 0.02,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"glass": 1
+},
+"lens": {
+"tex": null,
+"col": [
+0.95,
+0.97,
+0.97
+],
+"rough": 0.02,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"glass": 1
+},
+"rear": {
+"tex": "glass_upS.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_loL": {
+"tex": "glass_loL.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_loR": {
+"tex": "glass_loR.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_upL": {
+"tex": "glass_upL.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_upR": {
+"tex": "glass_upR.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_loS": {
+"tex": "glass_loS.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+},
+"glass_upS": {
+"tex": "glass_upS.jpg",
+"col": [
+1,
+0.96,
+0.925
+],
+"rough": 0.15,
+"metal": 0,
+"n": null,
+"ns": 1,
+"rt": null,
+"window": 1
+}
+}
